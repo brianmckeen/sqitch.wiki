@@ -5,3 +5,5 @@ Yeah, revert to the change before it, then edit sqitch.plan and move the file wh
     sqitch revert --to widgets^
 
 Move the file and change the name in the sqitch.plan file from widgets to tables/widgets (always a slash, regardless of your OS or file system). Then you can sqitch deploy and be back in business.
+
+from issue `#76`.
