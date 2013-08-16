@@ -1,3 +1,3 @@
-Welcome to the sqitch wiki!
+Welcome to the Sqitch wiki!
 
-[FAQs](FAQs)
+[[Frequently Asked Questions]]
