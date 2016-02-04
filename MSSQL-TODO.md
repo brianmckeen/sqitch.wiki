@@ -7,6 +7,7 @@
     * [Done](http://search.cpan.org/perldoc?URI%3A%3Amssql) ~~Forked [URI::db](https://github.com/drmuey/uri-db) for pull request and created branch `mssql_multi_driver_support`.~~
 * [ ] Determine if the `this being necessary seems like a bug, no?` comment is a thing or not.
 * [ ] Address `# TODO: is this correct for all 3 $self->dbd_driver()?`
+* [ ] Should `provider()` and `integrated_security()` return a sane default (or die or ??) if its not configured (i.e. if `$self->sqitch->config->get()` returns nothing)
 
 ***
 
