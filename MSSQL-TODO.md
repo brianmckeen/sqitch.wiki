@@ -46,10 +46,10 @@ index dfb5fcd..082045a 100644
 +            my $secval = $self->integrated_security;
 +            if ( $self->provider =~ m/odbc/i ) {
 +                $seckey = 'Trusted_Connection';
-+                $secval = 'yes' if $secval eq 'SSPI';
++                $secval = 'yes' if lc($secval) eq 'sspi' || lc($secval) eq 'true';
 +            }
 +            elsif ( $self->provider =~ m/oracleclient/i ) {
-+                $secval = 'yes' if $secval eq 'SSPI';
++                $secval = 'yes' if lc($secval) eq 'sspi' || lc($secval) eq 'true';
 +            }
 +            $uri->query_param( $seckey, $secval );
          }
