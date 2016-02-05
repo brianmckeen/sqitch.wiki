@@ -13,7 +13,7 @@
 
 ```diff
 diff --git a/lib/App/Sqitch/Engine/mssql.pm b/lib/App/Sqitch/Engine/mssql.pm
-index dfb5fcd..082045a 100644
+index dfb5fcd..a47a7e8 100644
 --- a/lib/App/Sqitch/Engine/mssql.pm
 +++ b/lib/App/Sqitch/Engine/mssql.pm
 @@ -27,7 +27,7 @@ has integrated_security => (
@@ -25,25 +25,30 @@ index dfb5fcd..082045a 100644
      }
  );
  
-@@ -56,13 +56,27 @@ has registry_uri => (
+@@ -56,13 +56,35 @@ has registry_uri => (
          my $pwd    = $uri->password;
  
          # TODO: is this correct for all 3 $self->dbd_driver()? if so: update this comment to reflect that. If not: update the code to do th
-+        $uri->query_param( 'Provider', $self->provider ) if $self->provider;
-+        $uri->query_param( 'Initial Catalog', $db );
-+        $uri->query_param( 'Server',          $host[1] );
++        if ( !$u->query_param('Provider') ) {    # TODO: deal w/ case sensitivity in these checks e.g. it was given as 'provider' not 'Prov
++            $uri->query_param( 'Provider', $self->provider ) if $self->provider;
++        }
++        if ( !$u->query_param('Initial Catalog') ) {
++            $uri->query_param( 'Initial Catalog', $db );
++        }
++        if ( !$u->query_param('Server') ) {
++            $uri->query_param( 'Server', $host[1] );
++        }
 +
          if ( defined $pwd ) {
 -            $uri->query( "Provider=" . $self->provider . ";Initial Catalog=" . $db . ";Server=" . $host[1] . ";" );
-+            $uri->query_param( "Persist Security Info", "False" );
++            $uri->query_param( "Persist Security Info", "False" ) unless $u->query_param('Persist Security Info');
          }
 -        if ( not defined $pwd ) {
--
--            $uri->query( "Provider=" . $self->provider . ";Integrated Security=" . $self->integrated_security . ";Initial Catalog=" . $db .
 +        else {
 +            # https://msdn.microsoft.com/library/ms254500(v=vs.100).aspx#Anchor_1
 +            my $seckey = 'Integrated Security';
 +            my $secval = $self->integrated_security;
++
 +            if ( $self->provider =~ m/odbc/i ) {
 +                $seckey = 'Trusted_Connection';
 +                $secval = 'yes' if lc($secval) eq 'sspi' || lc($secval) eq 'true';
@@ -51,7 +56,9 @@ index dfb5fcd..082045a 100644
 +            elsif ( $self->provider =~ m/oracleclient/i ) {
 +                $secval = 'yes' if lc($secval) eq 'sspi' || lc($secval) eq 'true';
 +            }
-+            $uri->query_param( $seckey, $secval );
+ 
+-            $uri->query( "Provider=" . $self->provider . ";Integrated Security=" . $self->integrated_security . ";Initial Catalog=" . $db .
++            $uri->query_param( $seckey, $secval ) unless $u->query_param($seckey);
          }
 +
          return $uri;
