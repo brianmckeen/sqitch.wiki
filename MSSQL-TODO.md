@@ -1,6 +1,6 @@
 ## MSSQL Fork TODOs:
 
-* [ ] ?Avoid sqlcmd.exe so it can be run on any system, not just Windows?
+* [x] ~~Avoid sqlcmd.exe so it can be run on any system, not just Windows~~ 7dd7456 && 45f1452
 * [ ] Typical engine tests for mssql.pm
 * [x] ~~POD for new()’s _driver attr (or do we?)~~ we do, since its public dbd_driver() now
 * [ ] Determine DSN/URI logic (e.g. look at discussion in [PR #6](https://github.com/brianmckeen/sqitch/pull/6) and grep for `?how does $uri->dbi_dsn know what $self->driver to use?`)
