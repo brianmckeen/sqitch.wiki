@@ -2,6 +2,7 @@
 
 * [x] ~~Avoid sqlcmd.exe so it can be run on any system, not just Windows~~ 7dd7456 && 45f1452
 * [ ] Typical engine tests for mssql.pm
+* [ ] Any new Prereqs to dist
 * [x] ~~POD for new()’s _driver attr (or do we?)~~ we do, since its public dbd_driver() now
 * [ ] Determine DSN/URI logic (e.g. look at discussion in [PR #6](https://github.com/brianmckeen/sqitch/pull/6) and grep for `?how does $uri->dbi_dsn know what $self->driver to use?`)
     * [Done](https://github.com/brianmckeen/sqitch/pull/7) (will check off parent item once its is merged) ~~Created `mssql_multi_driver_dsn` branch on [my fork](https://github.com/drmuey/sqitch/tree/mssql_multi_driver_dsn)~~
