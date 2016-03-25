@@ -8,7 +8,7 @@
     * [Done](https://github.com/brianmckeen/sqitch/pull/7) (will check off once [PR #7](https://github.com/brianmckeen/sqitch/pull/7) is merged) ~~Created `mssql_multi_driver_dsn` branch on [my fork](https://github.com/drmuey/sqitch/tree/mssql_multi_driver_dsn)~~
     * [Done](http://search.cpan.org/perldoc?URI%3A%3Amssql) ~~Forked [URI::db](https://github.com/drmuey/uri-db) for pull request and created branch `mssql_multi_driver_support`.~~
 * [x] ~~Determine if the `this being necessary seems like a bug, no?` comment is a thing or not.~~ in PR #7 22f643c
-* [ ] Address `# TODO: is this correct for all 3 $self->dbd_driver()?`
+* [x] ~~Address `# TODO: is this correct for all 3 $self->dbd_driver()?`~~ in PR #7 274f5f3
 * [x] ~~Address `# TODO: deal w/ case sensitivity in these checks e.g. it was given …`~~ in PR #7 e887237
 * [x] Should `provider()` and `integrated_security()` return a sane default (or die or ??) if its not configured (i.e. if `$self->sqitch->config->get()` returns nothing)
    * I can connect w/out provider so leave it as nothing
