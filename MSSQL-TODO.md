@@ -4,8 +4,8 @@
 * [ ] Typical engine tests for mssql.pm
 * [ ] Any new Prereqs to dist
 * [x] ~~POD for new()’s _driver attr (or do we?)~~ we do, since its public dbd_driver() now
-* [ ] Determine DSN/URI logic (e.g. look at discussion in [PR #6](https://github.com/brianmckeen/sqitch/pull/6) and grep for `?how does $uri->dbi_dsn know what $self->driver to use?`)
-    * [Done](https://github.com/brianmckeen/sqitch/pull/7) (will check off once [PR #7](https://github.com/brianmckeen/sqitch/pull/7) is merged) ~~Created `mssql_multi_driver_dsn` branch on [my fork](https://github.com/drmuey/sqitch/tree/mssql_multi_driver_dsn)~~
+* [ ] **(will check off once [PR #7](https://github.com/brianmckeen/sqitch/pull/7) is merged)** Determine DSN/URI logic (e.g. look at discussion in [PR #6](https://github.com/brianmckeen/sqitch/pull/6) and grep for `?how does $uri->dbi_dsn know what $self->driver to use?`)
+    * [Done](https://github.com/brianmckeen/sqitch/pull/7)  ~~Created `mssql_multi_driver_dsn` branch on [my fork](https://github.com/drmuey/sqitch/tree/mssql_multi_driver_dsn)~~
     * [Done](http://search.cpan.org/perldoc?URI%3A%3Amssql) ~~Forked [URI::db](https://github.com/drmuey/uri-db) for pull request and created branch `mssql_multi_driver_support`.~~
 * [x] ~~Determine if the `this being necessary seems like a bug, no?` comment is a thing or not.~~ in PR #7 22f643c
 * [x] ~~Address `# TODO: is this correct for all 3 $self->dbd_driver()?`~~ in PR #7 274f5f3
