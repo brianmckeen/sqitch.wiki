@@ -1,3 +1,7 @@
+## This document reflects the state of Brian’s fork, it appears to have been abandoned so I am moving forward in my fork of this fork: https://github.com/drmuey/sqitch/wiki/MSSQL-TODO
+
+***
+
 ## MSSQL Fork TODOs:
 
 * [x] ~~Avoid sqlcmd.exe so it can be run on any system, not just Windows~~ 7dd7456 && 45f1452
